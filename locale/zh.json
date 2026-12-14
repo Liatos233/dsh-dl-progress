@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "下载进度面板",
-    "description": "在 DeepSeek Harness 右下角显示下载任务的名称、真实字节进度、速率和剩余时间。插件自带 download_file 工具，下载优先使用它；也识别 shell 下载命令（curl -o、Invoke-WebRequest -OutFile、pip/npm/pnpm install、git clone 等）和约定的进度 JSON 文件。主路径流式写盘并校验长度，写入失败会删除临时文件且不覆盖已有文件；面板提供进行中、已完成、失败三种状态和失败原因，可收起，会随浅色/深色主题变化。仅对已知总大小的任务显示百分比，其余显示不确定进度。"
+    "description": "在 DeepSeek Harness 右下角显示下载任务：名称、真实百分比进度条、速率和剩余时间，可收起/展开，失败时显示原因。触发方式有三种：① 调用插件自带的 download_file(url, path?) 工具（推荐，模型在需要下载文件时选用它）；② 在 shell 工具中运行带有下载/安装特征的命令（curl -o/-O、wget、Invoke-WebRequest -OutFile、git clone、pip/npm/pnpm/yarn 安装、npx、ollama pull 等，仅识别不改行为）；③ 脚本写入约定的进度 JSON 到 ~/.dsh/download-progress/。主路径流式写盘并校验长度，失败会删除临时文件且不覆盖已有文件；仅对已知总大小的任务显示百分比，其余显示不确定进度。支持 DSH 0.3.x。"
   }
 }

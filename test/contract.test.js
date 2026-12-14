@@ -20,7 +20,7 @@ test('packaging: manifest is valid and self-contained', () => {
   assert.equal(pkg.exports['./client'], './client.js')
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
-  for (const required of ['index.js', 'client.js', 'lib', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale']) {
+  for (const required of ['index.js', 'client.js', 'lib', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale', 'docs/screenshots', 'screenshots.json']) {
     assert.ok(pkg.files.includes(required), `files should include ${required}`)
   }
   assert.ok(pkg.files.includes('locale'))
@@ -77,4 +77,38 @@ test('host entry: exports expected shape and real cordis loading surface', async
   assert.equal(typeof host.apply, 'function')
   assert.equal(host.name, 'dsh-dl-progress')
   assert.deepEqual(host.inject, ['webServer', 'jobs', 'tools'])
+})
+
+test('docs: README embeds real screenshots that exist, and screenshots.json declares them', async () => {
+  const readme = await readFile(join(root, 'README.md'), 'utf8')
+  const shots = JSON.parse(await readFile(join(root, 'screenshots.json'), 'utf8'))
+  assert.ok(Array.isArray(shots) && shots.length >= 1 && shots.length <= 8)
+  for (const rel of shots) {
+    assert.match(rel, /^docs\/screenshots\/[a-z0-9-]+\.png$/)
+    assert.ok(!rel.includes('..') && !rel.startsWith('/'))
+    const bytes = await readFile(join(root, rel))
+    assert.ok(bytes.length > 10_000, rel + ' should be a real screenshot')
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG', rel + ' must be PNG')
+    assert.ok(readme.includes('](' + rel + ')'), 'README should embed ' + rel)
+  }
+  // README images all resolve inside the repository.
+  const embedded = [...readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1])
+  assert.ok(embedded.length >= 3)
+  for (const rel of embedded) {
+    assert.ok(!/^https?:/.test(rel), 'effect images must be repo-relative')
+    const bytes = await readFile(join(root, rel))
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG')
+  }
+})
+
+test('docs: README states the three trigger sources and key boundaries', async () => {
+  const readme = await readFile(join(root, 'README.md'), 'utf8')
+  for (const needle of ['download_file', 'curl -o', 'Invoke-WebRequest', '~/.dsh/download-progress/', '不覆盖', '8 GB', 'auth: \'required\'', 'DSH `0.3.0-rc.2`']) {
+    assert.ok(readme.includes(needle), 'README should mention ' + needle)
+  }
+  for (const lang of ['zh', 'en']) {
+    const meta = JSON.parse(await readFile(join(root, 'locale', lang + '.json'), 'utf8')).meta
+    assert.match(meta.description, /download_file/)
+    assert.ok(meta.description.length > 200, lang + ' description should be substantive')
+  }
 })

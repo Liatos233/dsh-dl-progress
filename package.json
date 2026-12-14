@@ -1,7 +1,7 @@
 {
   "name": "dsh-dl-progress",
-  "version": "1.0.0",
-  "description": "在 DSH 界面显示下载任务名称、真实百分比进度条、下载速率与剩余时间：插件自带 download_file 工具，也为 shell 下载提供兜底识别。",
+  "version": "1.0.1",
+  "description": "在 DeepSeek Harness 右下角显示下载任务名称、真实百分比进度条、速率与剩余时间。自带 download_file 工具，也兜底识别 shell 下载命令和进度 JSON 文件。",
   "type": "module",
   "license": "MIT",
   "author": "liato",
@@ -20,6 +20,8 @@
     "cordis.patch.yml",
     "icon.svg",
     "locale",
+    "docs/screenshots",
+    "screenshots.json",
     "README.md",
     "LICENSE"
   ],
