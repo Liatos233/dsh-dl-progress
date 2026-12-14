@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Download progress">
+  <path d="M18 5.5v16.5" fill="none" stroke="#2b6cb0" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M11.4 16.2L18 22.8l6.6-6.6" fill="none" stroke="#2b6cb0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7" y="26" width="22" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="7" y="26" width="15" height="4" rx="2" fill="#2b6cb0"/>
+</svg>

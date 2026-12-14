@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Download progress panel",
+    "description": "Shows download task names, real byte progress, transfer rate and remaining time in the bottom-right corner of DeepSeek Harness. Turn it on to use the bundled download_file tool for downloads; it also recognises shell download commands (curl -o, Invoke-WebRequest -OutFile, pip/npm/pnpm install, git clone, …) and convention-based progress JSON files. The tool writes atomically, verifies content length, never overwrites an existing file, and cleans up temporary files on failure. The panel shows running, done and failed states with error details, can be collapsed, and follows the light/dark theme. Percentages appear only when the total size is known; otherwise an indeterminate bar is shown."
+  }
+}
